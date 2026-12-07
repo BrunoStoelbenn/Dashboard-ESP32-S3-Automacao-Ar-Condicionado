@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { Droplets, Flame, Snowflake, Thermometer, Wind, Gauge, Loader2 } from "lucide-react";
+import { Droplets, Flame, Snowflake, Thermometer, Wind, Gauge, Loader2, Power } from "lucide-react";
 import { toast } from "sonner";
 import { iot, isOnline, type Config, type EventoIR, type Leitura } from "@/lib/iot-client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +17,7 @@ const modoClass: Record<string, string> = {
   CONGELAR: "bg-mode-cold/15 text-mode-cold border-mode-cold/40",
   ESQUENTAR: "bg-mode-hot/15 text-mode-hot border-mode-hot/40",
   DESUMIDIFICAR: "bg-mode-dry/15 text-mode-dry border-mode-dry/40",
+  DESLIGAR: "bg-destructive/15 text-destructive border-destructive/40",
   IDEAL: "bg-mode-ideal/15 text-mode-ideal border-mode-ideal/40",
 };
 const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : Number(v).toFixed(d));
@@ -155,10 +156,11 @@ export function Dashboard() {
               </Button>
               <div className="space-y-2">
                 <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Disparo imediato</p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                   <CmdBtn label="Congelar" icon={<Snowflake />} cls="text-mode-cold" disabled={!!pendente || !config} onClick={() => void updateConfig({ comando_manual_pendente: "CONGELAR" })} />
                   <CmdBtn label="Esquentar" icon={<Flame />} cls="text-mode-hot" disabled={!!pendente || !config} onClick={() => void updateConfig({ comando_manual_pendente: "ESQUENTAR" })} />
                   <CmdBtn label="Desumidificar" icon={<Wind />} cls="text-mode-dry" disabled={!!pendente || !config} onClick={() => void updateConfig({ comando_manual_pendente: "DESUMIDIFICAR" })} />
+                  <CmdBtn label="Desligar" icon={<Power />} cls="text-destructive" disabled={!!pendente || !config} onClick={() => void updateConfig({ comando_manual_pendente: "DESLIGAR" })} />
                 </div>
                 {pendente && (
                   <div className="flex items-center gap-2 rounded-md border border-mode-hot/40 bg-mode-hot/10 p-2 text-sm text-mode-hot">
